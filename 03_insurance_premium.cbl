@@ -1,0 +1,22 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PREMIUM-CALC.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-SUM-ASSURED    PIC 9(8)V99 VALUE 1000000.00.
+       01 WS-AGE            PIC 9(2)    VALUE 42.
+       01 WS-BASE-RT-PCT    PIC 9V999   VALUE 0.450.
+       01 WS-AGE-LOAD-PCT   PIC 9V99.
+       01 WS-ANNUAL-PREM    PIC 9(7)V99.
+       PROCEDURE DIVISION.
+           EVALUATE TRUE
+               WHEN WS-AGE < 30
+                   MOVE 0.00 TO WS-AGE-LOAD-PCT
+               WHEN WS-AGE < 45
+                   MOVE 0.10 TO WS-AGE-LOAD-PCT
+               WHEN OTHER
+                   MOVE 0.25 TO WS-AGE-LOAD-PCT
+           END-EVALUATE
+           COMPUTE WS-ANNUAL-PREM ROUNDED =
+               WS-SUM-ASSURED * (WS-BASE-RT-PCT + WS-AGE-LOAD-PCT) / 100
+           DISPLAY WS-ANNUAL-PREM
+           STOP RUN.
